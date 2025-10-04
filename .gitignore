@@ -1,0 +1,31 @@
+# Archivo de configuración de Git - Ignorar archivos innecesarios
+
+# Configuración local
+
+
+# IDEs
+.vscode/
+.idea/
+*.sublime-*
+
+# Logs
+*.log
+logs/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporales
+*.tmp
+*.temp
+*.swp
+*~
+
+# Vendor (si usas Composer)
+vendor/
+
+# Backups
+*.bak
+*.backup
