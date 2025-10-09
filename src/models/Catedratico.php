@@ -81,7 +81,6 @@ class Catedratico {
                     id,
                     nombre,
                     curso,
-                    foto,
                     total_evaluaciones,
                     promedio
                 FROM vista_estadisticas_catedraticos
@@ -112,9 +111,25 @@ class Catedratico {
         $stmt->execute();
         $desglose = $stmt->fetchAll();
 
+        // Obtener comentarios de las evaluaciones
+        $sql = "SELECT
+                    comentario,
+                    created_at
+                FROM evaluaciones
+                WHERE catedratico_id = :catedratico_id
+                AND comentario IS NOT NULL
+                AND comentario != ''
+                ORDER BY created_at DESC";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->bindParam(':catedratico_id', $catedratico_id, PDO::PARAM_INT);
+        $stmt->execute();
+        $comentarios = $stmt->fetchAll();
+
         return [
             'catedratico' => $catedratico,
-            'desglose_preguntas' => $desglose
+            'desglose_preguntas' => $desglose,
+            'comentarios' => $comentarios
         ];
     }
 

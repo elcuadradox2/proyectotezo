@@ -220,11 +220,12 @@
       </div>
       <p id="detalleCurso" style="color:#94a3b8;margin-bottom:14px;">-</p>
       <div id="detallePreguntas"></div>
+      <div id="detalleComentarios"></div>
     </div>
   </div>
 
   <script>
-    const API_URL = 'http://localhost:8000/api';
+    const API_URL = 'http://20.125.24.73/api';
 
     async function cargarResultados(){
       try{
@@ -304,6 +305,7 @@
 
         const c = data.data.catedratico;
         const preguntas = data.data.desglose_preguntas;
+        const comentarios = data.data.comentarios || [];
 
         const prom = Number(c.promedio)||0;
         const total = Number(c.total_evaluaciones)||0;
@@ -330,6 +332,24 @@
             cont.appendChild(div);
           }
         });
+
+        // Mostrar comentarios
+        const contComentarios = document.getElementById('detalleComentarios');
+        if(comentarios.length > 0) {
+          contComentarios.innerHTML = '<h3 style="margin-top:24px;margin-bottom:10px;font-weight:800">💬 Comentarios</h3>';
+          comentarios.forEach(com => {
+            const div = document.createElement('div');
+            div.style.cssText = 'background:rgba(56,189,248,0.05);border-left:3px solid #38bdf8;padding:12px 16px;margin-bottom:10px;border-radius:8px;';
+            const fecha = new Date(com.created_at).toLocaleDateString('es-GT', {year:'numeric', month:'long', day:'numeric'});
+            div.innerHTML = `
+              <p style="color:#e5e7eb;margin-bottom:6px;">${escapeHtml(com.comentario)}</p>
+              <p style="color:#94a3b8;font-size:12px;">${fecha}</p>
+            `;
+            contComentarios.appendChild(div);
+          });
+        } else {
+          contComentarios.innerHTML = '<h3 style="margin-top:24px;margin-bottom:10px;font-weight:800;color:#94a3b8;">No hay comentarios aún</h3>';
+        }
 
         document.getElementById('detalleModal').style.display='flex';
       }catch(err){
